@@ -1,0 +1,166 @@
+@import "@verticals-app/ui/globals.css";
+
+/* Waitlist page motion. Each animation rests on its final frame when motion is reduced. */
+@keyframes vt-float {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(10px);
+  }
+}
+
+.vt-float {
+  animation: vt-float 7s ease-in-out infinite alternate;
+}
+
+/*
+ * How it works: the four bars of the V logo (tilted 28°, from packages/brand) stand up
+ * into the SpaceX chart. Values are SVG user units of the 600x330 stage, with the logo
+ * centred at (300, 150); each bar pivots on its bottom centre.
+ */
+@keyframes vt-b0 {
+  0%,
+  14% {
+    transform: translate(167.2px, -66.1px) rotate(28deg) scale(0.433, 0.95);
+  }
+  32%,
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
+  }
+  96%,
+  100% {
+    transform: translate(167.2px, -66.1px) rotate(28deg) scale(0.433, 0.95);
+  }
+}
+
+@keyframes vt-b1 {
+  0%,
+  16% {
+    transform: translate(-72px, -144.9px) rotate(28deg) scale(0.38, 0.418);
+  }
+  34%,
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
+  }
+  96%,
+  100% {
+    transform: translate(-72px, -144.9px) rotate(28deg) scale(0.38, 0.418);
+  }
+}
+
+@keyframes vt-b2 {
+  0%,
+  18% {
+    transform: translate(-162.2px, -120.6px) rotate(28deg) scale(0.353, 0.431);
+  }
+  36%,
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
+  }
+  96%,
+  100% {
+    transform: translate(-162.2px, -120.6px) rotate(28deg) scale(0.353, 0.431);
+  }
+}
+
+@keyframes vt-b3 {
+  0%,
+  20% {
+    transform: translate(-253.8px, -97.1px) rotate(28deg) scale(0.326, 0.532);
+  }
+  38%,
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
+  }
+  96%,
+  100% {
+    transform: translate(-253.8px, -97.1px) rotate(28deg) scale(0.326, 0.532);
+  }
+}
+
+@keyframes vt-pop {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  46%,
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+
+@keyframes vt-fade {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  44%,
+  82% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.vt-bar {
+  transform-box: view-box;
+  animation-duration: 10s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+  animation-iteration-count: infinite;
+}
+
+.vt-b0 {
+  transform-origin: 116px 300px;
+  animation-name: vt-b0;
+}
+
+.vt-b1 {
+  transform-origin: 296px 300px;
+  animation-name: vt-b1;
+}
+
+.vt-b2 {
+  transform-origin: 406px 300px;
+  animation-name: vt-b2;
+}
+
+.vt-b3 {
+  transform-origin: 516px 300px;
+  animation-name: vt-b3;
+}
+
+.vt-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: vt-pop 10s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+}
+
+.vt-fade {
+  animation: vt-fade 10s ease infinite both;
+}
+
+/* Clicking the How it works card jumps straight to the finished split. */
+.vt-settled .vt-bar,
+.vt-settled .vt-pop,
+.vt-settled .vt-fade {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-float,
+  .vt-bar,
+  .vt-pop,
+  .vt-fade {
+    animation: none;
+  }
+}

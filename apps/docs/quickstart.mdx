@@ -1,0 +1,46 @@
+---
+title: Quickstart
+description: Install dependencies and start the web application and documentation locally.
+---
+
+## Prerequisites
+
+- Node.js 22 or 24 LTS
+- pnpm 10.30.3, as specified in the root `package.json`
+
+Run the following commands from the repository root.
+
+## Install dependencies
+
+```bash
+pnpm install
+```
+
+Installation also generates the web application's environment types from its `.env.schema`.
+
+## Start the web application
+
+```bash
+pnpm run dev:web
+```
+
+Open [http://localhost:3001](http://localhost:3001) to view the application.
+
+## Preview the documentation
+
+In another terminal, run:
+
+```bash
+pnpm run dev:docs
+```
+
+Open [http://localhost:3002](http://localhost:3002) to view this site. Changes to the documentation update the preview automatically.
+
+## Check documentation changes
+
+```bash
+pnpm --filter docs build
+pnpm --filter docs check-links
+```
+
+These commands validate the documentation build and check internal links.

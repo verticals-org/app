@@ -1,0 +1,787 @@
+/* The app's own brand green, as on the canvas. */
+
+/* The Season 0 page from the MVP canvas (Season0.dc.html and Season0Entry.dc.html). */
+.season-header {
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.season-header .vx-bar,
+.season-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 60px;
+}
+
+.season-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.season-label {
+  color: var(--ink-soft);
+  font: 500 0.75rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.season-screen .vx-page {
+  padding-bottom: 48px;
+}
+
+.season-screen :where(h1, h2) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.season-screen :where(h1, h2) strong {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.season-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, 6vw, 72px) 20px clamp(28px, 4vw, 48px);
+  border: 1px solid var(--nav-border);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.season-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(62% 70% at 50% 34%, #000, transparent);
+}
+
+.season-hero-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 31px;
+  padding: 0 14px 0 10px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--brand) 12%, transparent);
+  color: var(--ink-soft);
+  font: 400 15px/1 var(--font-display);
+}
+
+.season-badge span {
+  padding: 3px 6px;
+  border-radius: 9999px;
+  background: var(--brand);
+  color: var(--brand-foreground);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.season-hero h1 {
+  max-width: 720px;
+  margin-top: 24px;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.season-lede {
+  max-width: 560px;
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.season-logos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.season-logos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font: 12px/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.season-logos .vt-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+/* Two classes, so it beats `.vx-app a { color: inherit }`. */
+.season-hero .season-hero-cta {
+  height: 48px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border: 0;
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+}
+
+.season-stats {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.season-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.season-section h2,
+.season-entry h2 {
+  padding-bottom: 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.season-note {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.season-muted {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.season-dates div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.season-dates dt {
+  color: var(--ink-soft);
+}
+
+.season-dates dd {
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.season-icons li,
+.season-checks li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.season-icons svg,
+.season-checks svg {
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.season-icons li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.season-icons strong {
+  color: var(--foreground);
+  font: 400 16px/1.4 var(--font-display);
+}
+
+.season-checks li {
+  grid-template-columns: 18px minmax(0, 1fr);
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.season-prizes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-prizes thead th {
+  padding-bottom: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.season-prizes :is(th, td) {
+  text-align: right;
+}
+
+.season-prizes :is(th, td):first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.season-prizes tbody :is(th, td) {
+  height: 44px;
+  border-top: 1px solid var(--rule);
+}
+
+.season-prizes :is(th, td):nth-child(2) {
+  width: 72px;
+}
+
+.season-prizes :is(th, td):last-child {
+  width: 112px;
+}
+
+.season-prizes tbody td:nth-child(2) {
+  color: var(--ink-soft);
+}
+
+.season-prizes tbody td:last-child {
+  font-weight: 500;
+}
+
+.season-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--nav-border);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.season-entry h2 {
+  padding-bottom: 0;
+}
+
+.season-wallet {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.season-wallet :is(select, input) {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--input);
+  border-radius: 9999px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 15px;
+}
+
+.season-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.season-step-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid var(--input);
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.season-step-value {
+  color: var(--ink-muted);
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-steps [data-state="done"] .season-step-mark {
+  border: 0;
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+  color: var(--brand);
+}
+
+.season-steps [data-state="busy"] .season-step-mark {
+  border: 0;
+  color: var(--brand);
+}
+
+.season-steps [data-state="err"] .season-step-mark {
+  border: 0;
+  background: color-mix(in oklab, var(--destructive) 14%, transparent);
+  color: var(--destructive);
+  font-weight: 700;
+}
+
+.season-steps [data-state="done"] .season-step-value {
+  color: var(--foreground);
+}
+
+.season-steps [data-state="err"] .season-step-value {
+  color: var(--destructive);
+}
+
+.season-entry .vt-btn {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 12px;
+  white-space: normal;
+}
+
+.season-entry .season-cta {
+  border: 0;
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+
+.season-entry .vx-outline {
+  border-color: var(--nav-border);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.season-provider {
+  display: grid;
+  gap: 8px;
+}
+
+.season-screen :where(a, select, summary, button):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.season-status:empty {
+  display: none;
+}
+
+.season-status {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.season-feedback {
+  padding: 12px 14px;
+  border: 1px solid var(--nav-border);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--brand) 6%, var(--card));
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.season-feedback[role="alert"] {
+  border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+  background: color-mix(in oklab, var(--destructive) 8%, transparent);
+  color: var(--destructive);
+}
+
+.season-progress {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.season-progress [aria-current="step"] {
+  font-weight: 500;
+}
+
+.season-footer {
+  width: 100%;
+  border-top: 1px solid var(--nav-border);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Standings from the canvas leaderboard (Season0Board.dc.html and Season0Result.dc.html). */
+.season-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 16px;
+}
+
+.season-standings h2 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.season-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.season-preview-controls label {
+  flex: 1 1 220px;
+}
+
+.season-preview-controls .vt-btn {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-color: var(--nav-border);
+}
+
+.season-standings-grid {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Your result comes first on a phone, beside the standings from 900px. */
+.season-standings-grid > :nth-child(2) {
+  order: -1;
+}
+
+.season-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.season-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.season-board h2 {
+  font-size: 22px;
+}
+
+.season-pill {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.season-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-table thead th {
+  padding-bottom: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.season-table tbody :is(th, td) {
+  height: 56px;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+  text-align: left;
+}
+
+.season-table :is(th, td):last-child {
+  text-align: right;
+}
+
+.season-ranks tbody td:last-child {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.season-ranks :is(th, td):first-child {
+  width: 44px;
+}
+
+.season-ranks tbody th {
+  overflow-wrap: anywhere;
+}
+
+[data-sign="up"] {
+  color: var(--brand);
+}
+
+[data-sign="down"] {
+  color: var(--destructive);
+}
+
+.season-rank {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.season-rank[data-prize] {
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.season-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 10px;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: var(--ink-soft);
+  font: 14px/1 var(--font-display);
+  vertical-align: middle;
+}
+
+.season-snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-score {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--background);
+  font-variant-numeric: tabular-nums;
+}
+
+.season-score-rank {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.season-score-total {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  text-align: right;
+}
+
+.season-score-total > span:first-child {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.season-score-total > span:last-child {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.season-pnl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.season-pnl dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.season-standings h3 {
+  padding-bottom: 8px;
+  font: 400 17px/1.3 var(--font-display);
+}
+
+.season-table [data-state="pending"] {
+  color: var(--ink-muted);
+}
+
+.season-table [data-state="scored"] {
+  color: var(--brand);
+}
+
+.season-eligibility {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.season-markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink-soft);
+  font: 12px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.season-markets li {
+  padding: 4px 10px;
+  border: 1px solid var(--nav-border);
+  border-radius: 9999px;
+}
+
+.season-eligibility dl div {
+  display: grid;
+  gap: 2px;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.season-eligibility dd {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .season-standings-grid:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 24px 48px;
+  }
+
+  .season-standings-grid > :nth-child(2) {
+    order: 0;
+  }
+}
+
+/* The Leaderboard page (Season0Leaderboard.dc.html). */
+.season-board-hero h1 {
+  font: 400 clamp(30px, 4vw, 44px) / 1.15 var(--font-display);
+}
+
+.season-board-hero h1 strong,
+.season-result h2 strong {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.season-board-hero p {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.season-board-hero .vx-earn-you {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+}
+
+.season-result h2 {
+  font: 400 22px/1.3 var(--font-display);
+}
+
+/* The rules page (canvas Season0.dc.html and Season0Entry.dc.html). */
+.season-hero-note {
+  max-width: 440px;
+  margin-top: 20px;
+}
+
+.season-dates dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.season-utc {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Two classes, so they beat `.vx-app a { color: inherit }`. */
+.season-screen .season-link,
+.season-board-hero p a {
+  color: var(--brand);
+}
+
+.season-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.season-entry h2 strong {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.season-when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

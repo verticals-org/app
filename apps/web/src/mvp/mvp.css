@@ -1,0 +1,1489 @@
+/* Ported from the Verticals App MVP canvas (V58): project/app.css, and the design system's
+   bundle.css for the vt-* components. Unlayered, so it wins over Tailwind's preflight. */
+.vx-app {
+  /* globals.css uses @theme inline, so these are not raw CSS variables there. */
+  --font-display: var(--font-hubot-sans), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --background: #f3f5f1;
+  --foreground: #0e1a16;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #0e1a16;
+  --secondary: #e4e9e3;
+  /* Not --secondary here: muted and brand text drop below 4.5:1 on it. */
+  --row-active: #ffffff;
+  --brand: #0e7a5f;
+  --brand-foreground: #ffffff;
+  --destructive: #b3402e;
+  --ink-soft: #4f5d57;
+  --ink-muted: #62706a;
+  --whole: #0e1a16;
+  --mark-1: #9cc6b4;
+  --mark-2: #4f937a;
+  --mark-3: #1f6b52;
+  --split-1: #2a78d6;
+  --split-2: #eb6834;
+  --split-3: #6250d6;
+  --split-4: #c98500;
+  /* A split's 5th and 6th verticals (devnet GOOGLX has 6). Validated with the four above as
+     adjacent lines: CVD ΔE ≥ 14, normal-vision ΔE ≥ 18. */
+  --split-5: #e87ba4;
+  --split-6: #008300;
+  --input: #d6dcd6;
+  --ring: #0e7a5f;
+  --rule: rgba(14, 26, 22, 0.14);
+  --nav-border: rgba(14, 122, 95, 0.2);
+  --tile-border: rgba(14, 26, 22, 0.08);
+  --shadow-tile: 0 12px 32px rgba(14, 26, 22, 0.12);
+  --flash-up: color-mix(in oklab, var(--brand) 45%, transparent);
+  --flash-down: color-mix(in oklab, var(--destructive) 45%, transparent);
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+.dark .vx-app {
+  /* Sampled from the Jupiter recordings; the brand guideline adopts #b0fe81 as the dark green. */
+  --background: #080b11;
+  --foreground: #f2f5f9;
+  --card: #161c25;
+  --popover: #1a212b;
+  --popover-foreground: #f2f5f9;
+  --secondary: #1f2631;
+  --row-active: #161c25;
+  --brand: #b0fe81;
+  --brand-foreground: #0a0f08;
+  --destructive: #f0527a;
+  --ink-soft: #b3bdca;
+  --ink-muted: #828d9c;
+  --whole: #f3f5f1;
+  --mark-1: #4d7a36;
+  --mark-2: #84c45c;
+  --mark-3: #c8fba4;
+  --split-1: #3b8df0;
+  --split-2: #e8662b;
+  --split-3: #9085e9;
+  --split-4: #c98500;
+  /* On the dark surface: CVD ΔE ≥ 9.9, normal-vision ΔE ≥ 19, all ≥ 3:1. */
+  --split-5: #d55181;
+  --split-6: #0ca30c;
+  --input: #2a323e;
+  --ring: #b0fe81;
+  --rule: rgba(255, 255, 255, 0.09);
+  --nav-border: rgba(176, 254, 129, 0.22);
+  --tile-border: rgba(243, 245, 241, 0.5);
+  --shadow-tile: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Both variants render; the active theme hides one. */
+:root:not(.dark) .only-dark,
+.dark .only-light {
+  display: none !important;
+}
+
+/* Design system components. */
+.vt-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.vt-btn:active {
+  transform: translateY(1px);
+}
+.vt-btn:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.vt-btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.vt-btn-md {
+  height: 44px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+.vt-btn-icon {
+  padding: 0;
+  border-color: var(--nav-border);
+  background-color: transparent;
+  color: var(--foreground);
+}
+.vt-btn-icon:hover {
+  background-color: color-mix(in oklab, var(--brand) 10%, transparent);
+}
+.vt-btn-icon:focus-visible {
+  border-color: var(--nav-border);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.vt-btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.vt-btn-icon.vt-btn-md {
+  width: 44px;
+  height: 44px;
+}
+.vt-tile {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--tile-border);
+  background: #ffffff;
+}
+.vt-tile-shadow {
+  box-shadow: var(--shadow-tile);
+}
+.vt-tile img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+.vt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* States inline styles cannot express. */
+.vx-app a {
+  color: inherit;
+  text-decoration: none;
+}
+.vx-row {
+  transition: background-color 150ms;
+}
+.vx-row:hover {
+  background: var(--row-active) !important;
+}
+.vx-tab:hover {
+  opacity: 0.8;
+}
+.vx-pill {
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+.vx-pill[aria-pressed="false"]:hover,
+.vx-pill:not([aria-pressed]):hover {
+  color: var(--foreground) !important;
+}
+.vx-outline:hover {
+  background: color-mix(in oklab, var(--brand) 10%, transparent) !important;
+}
+.vx-row:focus-visible,
+.vx-tab:focus-visible,
+.vx-pill:focus-visible,
+.vx-field:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.vx-field input {
+  outline: none;
+}
+.vx-field input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+.vx-field input[type="search"]::-webkit-search-decoration {
+  appearance: none;
+}
+/* The hidden clear button still takes room, which clips the placeholder in the phone's narrow field. */
+.vx-field input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+.vx-scroll {
+  scrollbar-width: none;
+}
+.vx-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile first: one column with bars fixed to the screen. From 900px: two columns, controls inline. */
+.vx-desktop {
+  display: none !important;
+}
+.vx-bar {
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vx-page {
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px 16px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* Every page fills the screen and the page body takes the slack, so the footer stays on the
+   bottom edge instead of jumping down once the market loads. */
+.vx-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.vx-shell > .vx-page {
+  flex: 1 0 auto;
+  width: 100%;
+}
+.vx-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vx-discover {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.vx-chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-x: auto;
+}
+
+/* Sample mode only: the canvas has no banner. */
+.vx-banner {
+  padding: 6px 16px;
+  background: var(--secondary);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.vx-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 11, 17, 0.6);
+  animation: vx-fade 150ms ease-out;
+}
+/* Search sits over its scrim, so typing still works while results are open. 16px stops iOS zooming into the field. */
+.vx-nav-find {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.vx-nav-search {
+  position: relative;
+  z-index: 11;
+}
+.vx-nav-results {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  z-index: 11;
+  box-sizing: border-box;
+  margin-top: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--nav-border);
+  border-radius: 18px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/* Live market. Remounting the span replays the animation. */
+.vx-flash-up {
+  animation: vx-up 700ms ease-out;
+}
+.vx-flash-down {
+  animation: vx-down 700ms ease-out;
+}
+@keyframes vx-up {
+  from {
+    background-color: var(--flash-up);
+  }
+}
+@keyframes vx-down {
+  from {
+    background-color: var(--flash-down);
+  }
+}
+
+/* A value not here yet: a shimmer while it loads, a still outline while there is no wallet to read. */
+.vx-skel,
+.vx-ghost {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+}
+.vx-skel {
+  background: linear-gradient(
+    90deg,
+    var(--secondary) 30%,
+    color-mix(in oklab, var(--secondary), var(--foreground) 9%) 50%,
+    var(--secondary) 70%
+  );
+  background-size: 300% 100%;
+  animation: vx-shimmer 1.6s ease-in-out infinite;
+}
+.vx-ghost {
+  background: color-mix(in oklab, var(--secondary) 55%, transparent);
+}
+@keyframes vx-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+/* Controls with nothing to act on yet. */
+.vx-dim {
+  opacity: 0.45;
+  pointer-events: none;
+}
+/* Where a chart or list goes, holding a prompt or the first steps instead. */
+.vx-slot {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px dashed var(--rule);
+  border-radius: 18px;
+}
+
+/* Ticker strip. */
+.vx-ticker {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  /* DM Sans has no tabular figures, so a price that ticks changed its width and the moving strip
+     jumped. DM Mono's digits are all one width. */
+  font-family: var(--font-mono);
+}
+.vx-ticker-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.vx-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: vx-marquee 240s linear infinite;
+}
+.vx-ticker:hover .vx-ticker-track {
+  animation-play-state: paused;
+}
+.vx-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.vx-ticker-item:hover {
+  background: var(--card);
+}
+@keyframes vx-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Trade tape: the list starts one row up and slides into place. */
+.vx-tape {
+  height: 216px;
+  overflow: hidden;
+}
+.vx-tape-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+}
+.vx-tape-in-0 {
+  animation: vx-tape-0 260ms ease-out;
+}
+.vx-tape-in-1 {
+  animation: vx-tape-1 260ms ease-out;
+}
+@keyframes vx-tape-0 {
+  from {
+    translate: 0 -36px;
+  }
+}
+@keyframes vx-tape-1 {
+  from {
+    translate: 0 -36px;
+  }
+}
+
+/* Discover. */
+.vx-h2 {
+  margin: 0;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+.vx-lists {
+  display: grid;
+  gap: 24px;
+}
+.vx-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vx-list-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.vx-screen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 72px;
+  align-items: center;
+  column-gap: 8px;
+}
+.vx-screen-head {
+  display: none;
+  padding: 0 8px 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.vx-screen-row {
+  min-height: 56px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.vx-screen-main {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.vx-screen-price {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.vx-screen-spark {
+  order: 1;
+}
+/* Blank figures sit where the right-aligned figures will. */
+.vx-screen-price > .vx-skel,
+.vx-screen-more > .vx-skel {
+  margin-left: auto;
+}
+.vx-screen-more {
+  display: none;
+}
+.vx-show-more {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.vx-show-more:hover {
+  background: color-mix(in oklab, var(--secondary), var(--foreground) 6%);
+}
+/* The Discover cover: one stock per slide, its verticals beside a chart of their moves. */
+.vx-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vx-feature {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--nav-border);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--brand) 5%, var(--card));
+}
+.vx-feature-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+/* Rank and move on two lines on a phone, one line from 900px. */
+.vx-feature-kicker {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--brand);
+}
+.vx-feature-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.vx-feature-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(72px, auto);
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vx-feature-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.vx-feature-chart {
+  position: relative;
+  height: 200px;
+  min-width: 0;
+}
+/* The chart fills its box but never sizes it, so the library's canvas cannot grow the grid row. */
+.vx-feature-chart > .vx-tv {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+.vx-feature-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.vx-dots {
+  display: flex;
+  justify-content: center;
+}
+.vx-dot {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.vx-dot > span {
+  display: block;
+  height: 6px;
+  border-radius: 9999px;
+  transition: width 200ms;
+}
+.vx-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding-bottom: 6px;
+}
+.vx-sec-head .vx-h2 {
+  padding-bottom: 0;
+}
+.vx-view-all {
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.vx-mover-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 56px auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vx-mover-spark {
+  display: block;
+  width: 56px;
+  height: 24px;
+  overflow: visible;
+}
+
+/* Launch. */
+.vx-launch {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(40px, 4.5vw, 64px);
+  border: 1px solid var(--nav-border);
+  border-radius: 22px;
+  background: var(--card);
+}
+.vx-launch-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(62% 70% at 50% 34%, #000, transparent);
+}
+.vx-launch-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  text-align: center;
+}
+.vx-launch-rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: clamp(48px, 4.5vw, 64px);
+}
+.vx-launch-rows > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 72px;
+  justify-content: center;
+  gap: 16px;
+}
+.vx-launch-rows .vt-tile {
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+@media (min-width: 640px) {
+  .vx-launch-rows {
+    gap: 20px;
+  }
+  .vx-launch-rows > div {
+    grid-auto-columns: 96px;
+    gap: 20px;
+  }
+}
+
+/* Trade. The Chart and Trade buttons pick what a phone shows; from 900px both show. */
+.vt-btn-lg {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+.vx-cta:hover {
+  opacity: 0.9;
+}
+.vx-split {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.vx-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.vx-cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--background);
+}
+/* Footer: the landing page's links under every page. It runs full width with a rule on top, like
+   the top bar. On a phone it stacks and keeps clear of the tab bar or the order bar; the negative
+   margin takes back most of the page's bottom padding, which is there for that same bar. */
+.vx-foot {
+  margin-top: -64px;
+  border-top: 1px solid var(--rule);
+}
+.vx-foot-in {
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 24px 16px calc(96px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vx-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.vx-foot-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.vx-foot-links a:hover {
+  color: var(--foreground);
+}
+.vx-cta-row {
+  max-width: 528px;
+  margin: 0 auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.vx-tv {
+  position: relative;
+  height: 360px;
+}
+.vx-tv .vx-pop {
+  position: absolute;
+  z-index: 4;
+}
+.vx-tv-small {
+  height: 200px;
+}
+/* Over a chart whose candles are on their way: the same block the loading page shows. */
+.vx-tv-wait {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 18px;
+}
+.vx-earned {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.vx-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 8px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card);
+}
+.vx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.vx-stat-key {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+.vx-stat-value {
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.vx-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+.vx-ticket-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--input);
+  border-radius: 14px;
+  background: var(--background);
+}
+@media (max-width: 899px) {
+  .vx-view-chart .vx-on-trade,
+  .vx-view-trade .vx-on-chart {
+    display: none !important;
+  }
+}
+
+/* The chart popover: a spring in, numbers rising after it. */
+.vx-pop {
+  position: fixed;
+  z-index: 30;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 170px;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 14px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  animation: vx-pop-in 220ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.vx-pop[hidden] {
+  display: none;
+}
+.vx-pop-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.vx-pop-big {
+  margin: 2px 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.vx-pop-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  animation: vx-pop-rise 240ms ease-out backwards;
+}
+.vx-pop-key {
+  color: var(--ink-muted);
+}
+.vx-pop-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.vx-pop-value {
+  font-weight: 500;
+}
+.vx-pop-live,
+.vx-pop-live .vx-pop-row {
+  animation: none;
+}
+@keyframes vx-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+}
+@keyframes vx-pop-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes vx-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-pop,
+  .vx-pop-row,
+  .vx-scrim,
+  .vx-flash-up,
+  .vx-flash-down,
+  .vx-tape-in-0,
+  .vx-tape-in-1,
+  .vx-ticker-track,
+  .vx-skel {
+    animation: none;
+  }
+  .vx-ticker-view {
+    overflow-x: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .vx-mobile {
+    display: none !important;
+  }
+  .vx-desktop {
+    display: flex !important;
+  }
+  /* Capped at 1280px and centred, 32px gutters inside: on a wide screen a row's name, price and
+     share stay close enough to read across. */
+  .vx-bar,
+  .vx-page {
+    max-width: 1280px;
+  }
+  .vx-bar {
+    padding: 12px 32px;
+    gap: 16px;
+  }
+  .vx-page {
+    padding: 24px 32px 64px;
+  }
+  .vx-foot {
+    margin-top: -24px;
+  }
+  .vx-foot-in {
+    max-width: 1280px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 32px 32px;
+  }
+  .vx-hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .vx-nav-find {
+    position: relative;
+    z-index: 11;
+    flex: 0 1 360px;
+    font-size: 14px;
+  }
+  .vx-nav-results {
+    left: 0;
+    right: 0;
+  }
+  .vx-discover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+    align-items: start;
+  }
+  .vx-lists {
+    position: sticky;
+    top: 24px;
+    gap: 32px;
+  }
+  .vx-screen-grid {
+    grid-template-columns: minmax(0, 1fr) 96px 64px 64px 84px;
+    column-gap: 16px;
+  }
+  .vx-screen-head {
+    display: grid;
+  }
+  .vx-screen-price,
+  .vx-screen-spark {
+    order: 0;
+  }
+  .vx-screen-price {
+    display: contents;
+  }
+  .vx-screen-price > * {
+    text-align: right;
+  }
+  .vx-screen-more {
+    display: block;
+  }
+  .vx-feature {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 16px 40px;
+    padding: 24px 28px;
+  }
+  .vx-feature-chart {
+    flex: 1;
+    height: auto;
+    min-height: 260px;
+  }
+  .vx-feature-kicker {
+    flex-direction: row;
+    gap: 0;
+  }
+  .vx-feature-kicker > span + span::before {
+    content: " · ";
+    white-space: pre;
+  }
+  .vx-chips {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .vx-tv {
+    height: 480px;
+  }
+  /* One row, whatever the count: a split with no USD price has no Stock Price. */
+  .vx-stats {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .vx-tv-small {
+    height: 240px;
+  }
+  /* The last row is flexible so a tall side column does not spread out the main one. */
+  .vx-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: repeat(5, auto) 1fr;
+    gap: 24px 48px;
+    align-items: start;
+  }
+  .vx-split > * {
+    grid-column: 1;
+  }
+  .vx-split > .vx-side {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 24px;
+  }
+  .vx-cta-bar {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .vx-cta-row {
+    max-width: none;
+  }
+}
+
+/* The search field needs this room on a narrow desktop more than the Launch badge does. */
+@media (max-width: 1099px) {
+  .vx-soon {
+    display: none;
+  }
+}
+
+/* Buttons, dialog and notice. */
+.vt-btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.vx-full {
+  width: 100%;
+}
+.vx-sheet {
+  --rise: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  box-sizing: border-box;
+  max-width: 560px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px 22px 0 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  animation: vx-rise 220ms ease-out;
+}
+.vx-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.vx-sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+}
+/* Connect A Wallet: a sheet from the bottom on a phone, a drawer from the right from 900px. */
+.vx-drawer {
+  --rise: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  box-sizing: border-box;
+  max-width: 560px;
+  max-height: 92dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 12px calc(24px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  animation: vx-rise 220ms ease-out;
+}
+.vx-drawer::before {
+  content: "";
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--input);
+}
+.vx-drawer-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vx-wallet-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 280px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--nav-border);
+  border-radius: 16px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 12px 32px rgba(8, 11, 17, 0.3);
+  animation: vx-drop 150ms ease-out;
+}
+.vx-spin {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: vx-spin 900ms linear infinite;
+}
+@keyframes vx-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Taps pass through a notice to the top bar under it. */
+.vx-toast {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  max-width: 528px;
+  margin: 0 auto;
+  pointer-events: none;
+  animation: vx-drop 200ms ease-out;
+}
+.vx-toast a,
+.vx-toast button {
+  pointer-events: auto;
+}
+
+/* Earn and Stake. */
+.vx-earn {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* The hero centres its figures, and the blanks that stand in for them. */
+.vx-earn-hero > .vx-skel,
+.vx-earn-stats .vx-skel,
+.vx-earn-stats .vx-ghost {
+  margin-inline: auto;
+}
+.vx-earn-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 18px;
+  border: 1px solid var(--nav-border);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--brand) 5%, var(--card));
+  text-align: center;
+}
+/* Dimmed on phone: the text there reaches the glow's bright edges. */
+.vx-earn-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.vx-earn-stats,
+.vx-earn-you {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.vx-earn-stats {
+  margin-top: 6px;
+}
+/* On the glow, muted text drops below 4.5:1. */
+.vx-earn-stats .vx-stat-key {
+  color: var(--ink-soft);
+}
+.vx-earn-you {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--card);
+}
+.vx-earn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 64px 16px;
+  align-items: center;
+  gap: 8px;
+}
+.vx-earn-head {
+  padding: 0 8px 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.vx-earn-row {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.vx-earn-more {
+  display: none;
+}
+.vx-est {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card);
+}
+/* Pointing at a month lights that bar and leaves the months after it as empty outlines. */
+.vx-est-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  height: 72px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.vx-est-col {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.vx-est-fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px dashed transparent;
+  border-bottom: 0;
+  transition:
+    height 220ms ease-out,
+    border-color 120ms;
+}
+.vx-est-fill::before,
+.vx-est-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 120ms;
+}
+.vx-est-fill::before {
+  background: linear-gradient(
+    color-mix(in oklab, var(--brand) 62%, transparent),
+    color-mix(in oklab, var(--brand) 12%, transparent)
+  );
+}
+.vx-est-fill::after {
+  background: var(--brand);
+  opacity: 0;
+}
+.vx-est-fill[data-state="on"]::after {
+  opacity: 1;
+}
+.vx-est-fill[data-state="ahead"]::before {
+  opacity: 0;
+}
+.vx-est-fill[data-state="ahead"] {
+  border-color: color-mix(in oklab, var(--brand) 28%, transparent);
+}
+@keyframes vx-rise {
+  from {
+    translate: 0 var(--rise);
+  }
+}
+@keyframes vx-drop {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-sheet,
+  .vx-drawer,
+  .vx-wallet-menu,
+  .vx-toast {
+    animation: none;
+  }
+  .vx-spin {
+    animation-duration: 3s;
+  }
+  .vx-est-fill,
+  .vx-est-fill::before,
+  .vx-est-fill::after {
+    transition: none;
+  }
+}
+@media (min-width: 900px) {
+  .vx-earn-grid {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) 84px 16px;
+    gap: 12px;
+  }
+  .vx-earn-more {
+    display: flex;
+  }
+  /* As wide as the other pages; the hero's stats stay grouped under its centred title. */
+  .vx-earn {
+    max-width: none;
+  }
+  .vx-earn-hero {
+    padding: 28px;
+  }
+  .vx-earn-stats {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .vx-earn-bg {
+    opacity: 1;
+  }
+  .vx-sheet {
+    --rise: 16px;
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: 440px;
+    max-width: none;
+    max-height: 84vh;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+  }
+  .vx-toast {
+    left: auto;
+    right: 32px;
+    width: 360px;
+    margin: 0;
+  }
+  .vx-drawer {
+    --rise: 16px;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+    width: 380px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    gap: 16px;
+    padding: 18px 14px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+  }
+  .vx-drawer::before {
+    display: none;
+  }
+}

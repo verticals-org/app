@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F3F5F1" stroke-opacity="0.09" stroke-width="1"/></pattern><radialGradient id="fade" cx="0.5" cy="0.5" r="0.62"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="m"><rect width="1920" height="1080" fill="url(#fade)"/></mask><radialGradient id="pool" gradientUnits="userSpaceOnUse" cx="960" cy="1080" r="900" gradientTransform="matrix(1 0 0 0.45 0 594)"><stop offset="0" stop-color="#4CC29F" stop-opacity="0.34"/><stop offset="1" stop-color="#4CC29F" stop-opacity="0"/></radialGradient></defs>
+<rect width="1920" height="1080" fill="#08110E"/><rect width="1920" height="1080" fill="url(#grid)" mask="url(#m)"/><rect width="1920" height="1080" fill="url(#pool)"/>
+</svg>

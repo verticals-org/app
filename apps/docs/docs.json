@@ -1,0 +1,31 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "verticals-app",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#55D799",
+    "dark": "#0D9373"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Verticals",
+        "pages": [
+          "introduction-to-verticals"
+        ]
+      },
+      {
+        "group": "Get started",
+        "pages": ["index", "quickstart"]
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/manifesto",
+      "destination": "/introduction-to-verticals",
+      "permanent": true
+    }
+  ]
+}
